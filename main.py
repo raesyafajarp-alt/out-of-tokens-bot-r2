@@ -19,6 +19,9 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY + "\n")
+    # Round-trip check: what the judge reads must be exactly the entry.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        assert f.read() == ENTRY + "\n", "entry.txt does not match ENTRY"
 
 
 if __name__ == "__main__":
